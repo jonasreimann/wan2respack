@@ -242,6 +242,14 @@ contains
       READ (chk_unit) (ndimwin(nkp), nkp=1, num_kpts)
       ALLOCATE(u_matrix_opt(num_bands, num_wann, num_kpts))
       READ (chk_unit) (((u_matrix_opt(i, j, nkp), i=1, num_bands), j=1, num_wann), nkp=1, num_kpts)
+    else
+      if (num_bands /= num_wann) error stop "Inconsistent non-disentangled checkpoint"
+      allocate(lwindow(num_bands, num_kpts), source=.true.)
+      allocate(ndimwin(num_kpts), source=num_bands)
+      allocate(u_matrix_opt(num_bands, num_wann, num_kpts), source=(0.0_dp, 0.0_dp))
+      do i = 1, num_wann
+        u_matrix_opt(i, i, :) = (1.0_dp, 0.0_dp)
+      end do
     endif
     ALLOCATE(u_matrix(num_wann, num_wann, num_kpts))
     READ (chk_unit) (((u_matrix(i, j, k), i=1, num_wann), j=1, num_wann), k=1, num_kpts)
