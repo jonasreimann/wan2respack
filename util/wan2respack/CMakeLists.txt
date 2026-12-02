@@ -18,7 +18,7 @@ target_link_libraries(gen_wan.x ${LAPACK_LIBRARIES} m)
 add_dependencies(wan2respack gen_mk.x gen_wan.x)
 
 install(TARGETS gen_mk.x gen_wan.x RUNTIME DESTINATION bin)
-install(FILES init.py wan2respack.py wan2respack_core.py wan2respack_pre.py qe2respack.py 
+install(FILES init.py wan2respack.py wan2respack_core.py wan2respack_pre.py qe2respack.py w90reuse.py 
 	DESTINATION bin
         PERMISSIONS
         OWNER_READ OWNER_WRITE OWNER_EXECUTE
