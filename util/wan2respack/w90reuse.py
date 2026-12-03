@@ -152,7 +152,8 @@ def read_chk(fname):
         for ik in range(nk):
             c["u_matrix_opt"][:, :, ik] = np.eye(nb)
     c["u_matrix"] = r.cplx().reshape((nw, nw, nk), order="F")
-    r.record()  # m_matrix
+    # overlaps <u_mk|u_n,k+b> in the Wannier gauge; only used by check_w90reuse.py
+    c["m_matrix"] = r.cplx().reshape((nw, nw, c["nntot"], nk), order="F")
     c["wannier_centres"] = r.reals().reshape((3, nw), order="F")
     r.close()
     return c
